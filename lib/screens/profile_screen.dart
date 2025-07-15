@@ -10,7 +10,7 @@ import '../theme/app_theme.dart';
 class ProfileScreen extends StatefulWidget {
   final bool isEditing;
 
-  const ProfileScreen({Key? key, this.isEditing = false}) : super(key: key);
+  const ProfileScreen({super.key, this.isEditing = false});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();

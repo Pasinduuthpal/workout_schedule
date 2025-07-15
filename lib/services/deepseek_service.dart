@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../models/user_profile.dart';
 import '../models/workout_plan.dart';
+import 'package:flutter/foundation.dart';
 
 class AnthropicService {
   static const String _apiUrl = 'https://api.anthropic.com/v1/messages';
@@ -65,13 +66,13 @@ class AnthropicService {
         return WorkoutPlan.fromJson(planData);
       } else {
         // Log the error for debugging
-        print('API call failed with status: ${response.statusCode}');
-        print('Response body: ${response.body}');
+        debugPrint('API call failed with status: ${response.statusCode}');
+        debugPrint('Response body: ${response.body}');
 
         return _generatePersonalizedMockPlan(profile);
       }
     } catch (e) {
-      print('Error generating workout plan: $e');
+      debugPrint('Error generating workout plan: $e');
       return _generatePersonalizedMockPlan(profile);
     }
   }
@@ -155,37 +156,38 @@ class AnthropicService {
   }
 
   // Basic fallback mock data
-  WorkoutPlan _getMockWorkoutPlan() {
-    return WorkoutPlan(
-      plan: {
-        'Day 1': [
-          'Push-ups: 3 sets of 10 reps',
-          'Squats: 3 sets of 12 reps',
-          'Plank: 3 sets of 30 seconds',
-        ],
-        'Day 2': [
-          'Jogging: 20 minutes',
-          'Lunges: 3 sets of 10 per leg',
-          'Sit-ups: 3 sets of 15 reps',
-        ],
-        'Day 3': ['Rest day - Light stretching for 15 minutes'],
-        'Day 4': [
-          'Jumping jacks: 3 sets of 20 reps',
-          'Mountain climbers: 3 sets of 15 reps per leg',
-          'Bicycle crunches: 3 sets of 12 reps',
-        ],
-        'Day 5': [
-          'Jog/Walk: 25 minutes',
-          'Bodyweight rows: 3 sets of 8 reps',
-          'Glute bridges: 3 sets of 12 reps',
-        ],
-        'Day 6': [
-          'Burpees: 3 sets of 8 reps',
-          'Reverse lunges: 3 sets of 10 per leg',
-          'Russian twists: 3 sets of 15 per side',
-        ],
-        'Day 7': ['Rest day - Light yoga for 20 minutes'],
-      },
-    );
-  }
+  //   WorkoutPlan _getMockWorkoutPlan() {
+  //     return WorkoutPlan(
+  //       plan: {
+  //         'Day 1': [
+  //           'Push-ups: 3 sets of 10 reps',
+  //           'Squats: 3 sets of 12 reps',
+  //           'Plank: 3 sets of 30 seconds',
+  //         ],
+  //         'Day 2': [
+  //           'Jogging: 20 minutes',
+  //           'Lunges: 3 sets of 10 per leg',
+  //           'Sit-ups: 3 sets of 15 reps',
+  //         ],
+  //         'Day 3': ['Rest day - Light stretching for 15 minutes'],
+  //         'Day 4': [
+  //           'Jumping jacks: 3 sets of 20 reps',
+  //           'Mountain climbers: 3 sets of 15 reps per leg',
+  //           'Bicycle crunches: 3 sets of 12 reps',
+  //         ],
+  //         'Day 5': [
+  //           'Jog/Walk: 25 minutes',
+  //           'Bodyweight rows: 3 sets of 8 reps',
+  //           'Glute bridges: 3 sets of 12 reps',
+  //         ],
+  //         'Day 6': [
+  //           'Burpees: 3 sets of 8 reps',
+  //           'Reverse lunges: 3 sets of 10 per leg',
+  //           'Russian twists: 3 sets of 15 per side',
+  //         ],
+  //         'Day 7': ['Rest day - Light yoga for 20 minutes'],
+  //       },
+  //     );
+  //   }
+  // }
 }

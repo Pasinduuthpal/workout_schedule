@@ -1,6 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../models/workout_session.dart';
+import 'package:flutter/foundation.dart';
 
 class WorkoutSessionService {
   static const String _boxName = 'workout_sessions';
@@ -20,7 +21,7 @@ class WorkoutSessionService {
       }
       _initialized = true;
     } catch (e) {
-      print('Error initializing workout session box: $e');
+      debugPrint('Error initializing workout session box: $e');
       rethrow;
     }
   }

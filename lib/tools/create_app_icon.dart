@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+// import 'package:flutter/rendering.dart';
 
 void main() async {
   // Initialize Flutter binding
@@ -48,9 +48,9 @@ void main() async {
   if (byteData != null) {
     final buffer = byteData.buffer.asUint8List();
     File('assets/icons/app_icon.png').writeAsBytesSync(buffer);
-    print('App icon created successfully at assets/icons/app_icon.png');
+    debugPrint('App icon created successfully at assets/icons/app_icon.png');
   } else {
-    print('Failed to create app icon');
+    debugPrint('Failed to create app icon');
   }
 
   // Exit the application

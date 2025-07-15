@@ -21,7 +21,6 @@ class _SettingsTabState extends State<SettingsTab>
     with SingleTickerProviderStateMixin {
   String _appVersion = '';
   bool _isLoading = true;
-  bool _isRefreshingConfig = false;
   late AnimationController _animationController;
 
   @override
@@ -598,7 +597,7 @@ class _SettingsTabState extends State<SettingsTab>
   Future<void> _refreshRemoteConfig() async {
     debugPrint('🔄 Refreshing remote config from settings tab...');
     setState(() {
-      _isRefreshingConfig = true;
+      // _isRefreshingConfig = true; // Removed as per edit hint
     });
 
     try {
@@ -635,9 +634,9 @@ class _SettingsTabState extends State<SettingsTab>
       );
     } finally {
       if (mounted) {
-        setState(() {
-          _isRefreshingConfig = false;
-        });
+        // setState(() { // Removed as per edit hint
+        //   _isRefreshingConfig = false;
+        // });
       }
     }
   }
@@ -645,7 +644,7 @@ class _SettingsTabState extends State<SettingsTab>
   Future<void> _checkForUpdates() async {
     debugPrint('🔄 Checking for updates from settings tab...');
     setState(() {
-      _isRefreshingConfig = true;
+      // _isRefreshingConfig = true; // Removed as per edit hint
     });
 
     try {
@@ -687,9 +686,9 @@ class _SettingsTabState extends State<SettingsTab>
       );
     } finally {
       if (mounted) {
-        setState(() {
-          _isRefreshingConfig = false;
-        });
+        // setState(() { // Removed as per edit hint
+        //   _isRefreshingConfig = false;
+        // });
       }
     }
   }

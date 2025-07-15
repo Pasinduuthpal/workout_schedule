@@ -66,12 +66,12 @@ class _WebViewScreenState extends State<WebViewScreen> {
   }
 
   // Toggle dark mode independent of app settings
-  void _toggleDarkMode() {
-    setState(() {
-      isDarkMode = !isDarkMode;
-    });
-    _applyTheme();
-  }
+  // void _toggleDarkMode() {
+  //   setState(() {
+  //     isDarkMode = !isDarkMode;
+  //   });
+  //   _applyTheme();
+  // }
 
   // Apply theme to WebView content
   void _applyTheme() {

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/user_profile.dart';
+import 'package:flutter/foundation.dart';
 
 class SettingsService {
   static const String _profileKey = 'user_profile';
@@ -34,7 +35,7 @@ class SettingsService {
         workoutDaysPerWeek: profileData['workoutDaysPerWeek'] ?? 3,
       );
     } catch (e) {
-      print('Error parsing user profile: $e');
+      debugPrint('Error parsing user profile: $e');
       return null;
     }
   }

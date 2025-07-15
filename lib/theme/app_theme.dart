@@ -54,8 +54,6 @@ class AppTheme {
         onSecondary: _onSecondaryLight,
         error: _errorLight,
         onError: _onErrorLight,
-        background: _backgroundLight,
-        onBackground: _onBackgroundLight,
         surface: _surfaceLight,
         onSurface: _onSurfaceLight,
         brightness: Brightness.light,

@@ -31,7 +31,7 @@ class WorkoutSessionProvider with ChangeNotifier {
       _ensureInitialized();
       return _sessionService.getDurationStats();
     } catch (e) {
-      print('Error getting duration stats: $e');
+      debugPrint('Error getting duration stats: $e');
       return {'average': 0, 'min': 0, 'max': 0};
     }
   }
@@ -41,7 +41,7 @@ class WorkoutSessionProvider with ChangeNotifier {
       _ensureInitialized();
       return _sessionService.getCompletionCountByDay();
     } catch (e) {
-      print('Error getting completions by day: $e');
+      debugPrint('Error getting completions by day: $e');
       return {};
     }
   }
@@ -51,7 +51,7 @@ class WorkoutSessionProvider with ChangeNotifier {
       _ensureInitialized();
       return _sessionService.getCurrentStreak();
     } catch (e) {
-      print('Error getting current streak: $e');
+      debugPrint('Error getting current streak: $e');
       return 0;
     }
   }
@@ -85,7 +85,7 @@ class WorkoutSessionProvider with ChangeNotifier {
     } catch (e) {
       _isLoading = false;
       _error = e.toString();
-      print('Error in synchronous initialization: $e');
+      debugPrint('Error in synchronous initialization: $e');
       // Still mark as initialized to prevent repeated initialization attempts
       _initialized = true;
     }
@@ -109,7 +109,7 @@ class WorkoutSessionProvider with ChangeNotifier {
     } catch (e) {
       _isLoading = false;
       _error = e.toString();
-      print('Error initializing workout session provider: $e');
+      debugPrint('Error initializing workout session provider: $e');
       // Still mark as initialized to prevent repeated initialization attempts
       _initialized = true;
       notifyListeners();
@@ -119,7 +119,7 @@ class WorkoutSessionProvider with ChangeNotifier {
   // Ensure the service is initialized before any operation
   void _ensureInitialized() {
     if (!_initialized) {
-      print(
+      debugPrint(
         'WorkoutSessionProvider not initialized. Attempting to initialize...',
       );
       // Don't throw exception immediately, try to initialize first
@@ -139,7 +139,7 @@ class WorkoutSessionProvider with ChangeNotifier {
       await _sessionService.init();
     } catch (e) {
       _error = e.toString();
-      print('Error initializing session box: $e');
+      debugPrint('Error initializing session box: $e');
     }
   }
 

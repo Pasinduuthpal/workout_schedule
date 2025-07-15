@@ -176,7 +176,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
       streak = sessionProvider.currentStreak;
     } catch (e) {
       // Ignore errors when accessing provider stats during initialization
-      print('Stats error: $e');
+      debugPrint('Stats error: $e');
     }
 
     return SafeArea(
