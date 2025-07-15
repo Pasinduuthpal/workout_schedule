@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "960444426403",
+    "project_id": "workoutschedule-52a83",
+    "storage_bucket": "workoutschedule-52a83.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:960444426403:android:7b983972ad705fd5183716",
+        "android_client_info": {
+          "package_name": "com.dlgn.workout_schedule"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCSGMU0Wg-zhOMRfakEE_xnv_6LrmJu0dU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
