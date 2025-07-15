@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import '../models/workout_session.dart';
-import '../models/workout_plan.dart';
+//import '../models/workout_plan.dart';
 import '../services/workout_session_service.dart';
 
 class WorkoutSessionProvider with ChangeNotifier {

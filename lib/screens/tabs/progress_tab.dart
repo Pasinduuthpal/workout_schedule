@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../providers/weight_provider.dart';
 import '../../models/weight_entry.dart';
-import '../../theme/app_theme.dart';
+// import '../../theme/app_theme.dart';
 
 class ProgressTab extends StatelessWidget {
   const ProgressTab({Key? key}) : super(key: key);

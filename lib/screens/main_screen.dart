@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import '../theme/app_theme.dart';
+//import '../theme/app_theme.dart';
 import 'tabs/workouts_tab.dart';
 import 'tabs/weight_tracker_tab.dart';
 import 'tabs/progress_tab.dart';

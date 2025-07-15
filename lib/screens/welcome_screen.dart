@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+// import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../theme/app_theme.dart';
-import '../providers/settings_provider.dart';
-import 'package:provider/provider.dart';
+// import '../providers/settings_provider.dart';
+// import 'package:provider/provider.dart';
 import '../screens/profile_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {

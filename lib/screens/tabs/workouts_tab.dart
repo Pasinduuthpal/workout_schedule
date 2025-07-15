@@ -7,7 +7,7 @@ import '../../providers/settings_provider.dart';
 import '../../providers/workout_session_provider.dart';
 import '../../models/workout_plan.dart';
 import '../../models/workout_session.dart';
-import '../../theme/app_theme.dart';
+// import '../../theme/app_theme.dart';
 
 class WorkoutsTab extends StatefulWidget {
   const WorkoutsTab({Key? key}) : super(key: key);

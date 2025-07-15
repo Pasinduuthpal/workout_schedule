@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'models/weight_entry.dart';
-import 'models/workout_session.dart';
+//import 'models/workout_session.dart';
 import 'models/workout_session_adapter.dart';
 import 'providers/workout_provider.dart';
 import 'providers/settings_provider.dart';
@@ -18,7 +18,7 @@ import 'screens/web_view_screen.dart';
 import 'routes/app_router.dart';
 import 'theme/app_theme.dart';
 import 'firebase_options.dart';
-import 'package:go_router/go_router.dart';
+//import 'package:go_router/go_router.dart';
 
 // App name constant
 const String appName = 'FitFlow -- Workout Planner';
