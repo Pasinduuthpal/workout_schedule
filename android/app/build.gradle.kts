@@ -69,12 +69,17 @@ android {
 }
 
 dependencies {
-    // Add all required Play Core dependencies
-    implementation("com.google.android.play:core:1.10.3")  // Keep this for backward compatibility
-    implementation("com.google.android.play:core-ktx:1.8.1")
-    implementation("com.google.android.play:app-update:2.1.0")
-    implementation("com.google.android.play:review:2.0.1")
-    implementation("com.google.android.play:feature-delivery:2.1.0")  // Includes split install components
+    // (Removed manual Play Core dependencies)
+}
+
+configurations.all {
+    resolutionStrategy {
+        force("com.google.android.play:core:1.10.3")
+        force("com.google.android.play:app-update:2.1.0")
+        force("com.google.android.play:feature-delivery:2.1.0")
+        force("com.google.android.play:review:2.0.1")
+        force("com.google.android.play:core-common:2.0.3")
+    }
 }
 
 flutter {
