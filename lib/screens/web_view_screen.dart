@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 class WebViewScreen extends StatefulWidget {
   final String url;
 
-  const WebViewScreen({Key? key, required this.url}) : super(key: key);
+  const WebViewScreen({super.key, required this.url});
 
   @override
-  _WebViewScreenState createState() => _WebViewScreenState();
+  WebViewScreenState createState() => WebViewScreenState();
 }
 
-class _WebViewScreenState extends State<WebViewScreen> {
+class WebViewScreenState extends State<WebViewScreen> {
   late WebViewController controller;
   bool isLoading = true;
   bool isDarkMode = false;
@@ -163,13 +163,13 @@ class _WebViewScreenState extends State<WebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
+    return PopScope(
       // When back button is pressed, exit the app
-      onWillPop: () async {
+      canPop: false, // Disable system back button
+      onPopInvokedWithResult: (didPop, result) async {
         debugPrint('🔙 Back button pressed, exiting application');
         // Exit the application
         SystemNavigator.pop();
-        return false; // Won't actually return since we're exiting the app
       },
       child: Directionality(
         textDirection: TextDirection.ltr,

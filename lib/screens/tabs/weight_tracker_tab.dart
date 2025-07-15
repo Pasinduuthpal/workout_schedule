@@ -7,7 +7,7 @@ import '../../models/weight_entry.dart';
 // import '../../theme/app_theme.dart';
 
 class WeightTrackerTab extends StatefulWidget {
-  const WeightTrackerTab({Key? key}) : super(key: key);
+  const WeightTrackerTab({super.key});
 
   // Static method to show the add weight entry dialog from anywhere
   static void showAddEntryDialog(BuildContext context) {
@@ -319,7 +319,7 @@ class _WeightTrackerTabState extends State<WeightTrackerTab> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            Theme.of(context).colorScheme.primary.withOpacity(0.7),
+            Theme.of(context).colorScheme.primary.withAlpha(179),
             Theme.of(context).colorScheme.primary,
           ],
           begin: Alignment.topLeft,
@@ -328,7 +328,7 @@ class _WeightTrackerTabState extends State<WeightTrackerTab> {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+            color: Theme.of(context).colorScheme.primary.withAlpha(77),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),
@@ -466,7 +466,7 @@ class _WeightTrackerTabState extends State<WeightTrackerTab> {
                             colors: [
                               Theme.of(
                                 context,
-                              ).colorScheme.primary.withOpacity(0.7),
+                              ).colorScheme.primary.withAlpha(179),
                               Theme.of(context).colorScheme.primary,
                             ],
                             begin: Alignment.topLeft,
@@ -505,8 +505,12 @@ class _WeightTrackerTabState extends State<WeightTrackerTab> {
                                     decoration: BoxDecoration(
                                       color:
                                           changeText.startsWith('+')
-                                              ? Colors.red.withOpacity(0.1)
-                                              : Colors.green.withOpacity(0.1),
+                                              ? Colors.red.withAlpha(
+                                                (0.1 * 255).toInt(),
+                                              )
+                                              : Colors.green.withAlpha(
+                                                (0.1 * 255).toInt(),
+                                              ),
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Text(

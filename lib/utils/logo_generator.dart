@@ -51,7 +51,7 @@ class LogoGenerator {
         throw Exception('Failed to get byte data from image');
       }
     } catch (e) {
-      print('Error saving logo: $e');
+      debugPrint('Error saving logo: $e');
       rethrow;
     }
   }

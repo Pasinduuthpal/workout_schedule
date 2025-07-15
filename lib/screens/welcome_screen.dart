@@ -7,7 +7,7 @@ import '../theme/app_theme.dart';
 import '../screens/profile_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({Key? key}) : super(key: key);
+  const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +120,7 @@ class WelcomeScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withAlpha((0.2 * 255).toInt()),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -190,9 +190,12 @@ class WelcomeScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withAlpha((0.15 * 255).toInt()),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
+        border: Border.all(
+          color: Colors.white.withAlpha((0.2 * 255).toInt()),
+          width: 1,
+        ),
       ),
       child: Row(
         children: [
@@ -223,7 +226,7 @@ class WelcomeScreen extends StatelessWidget {
                   description,
                   style: TextStyle(
                     fontSize: 14,
-                    color: Colors.white.withOpacity(0.8),
+                    color: Colors.white.withAlpha((0.8 * 255).toInt()),
                     height: 1.4,
                   ),
                 ),
@@ -256,7 +259,7 @@ class WelcomeScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(30),
           ),
           elevation: 10,
-          shadowColor: Colors.black.withOpacity(0.3),
+          shadowColor: Colors.black.withAlpha((0.3 * 255).toInt()),
         ),
         child: const Row(
           mainAxisSize: MainAxisSize.min,

@@ -104,9 +104,11 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
       // Check if all exercises are completed
       final allCompleted = _session!.exercises.every((e) => e.completed);
       if (allCompleted && !_session!.completed) {
+        if (!mounted) return;
         _showCompletionDialog();
       }
     } catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(e.toString())));
@@ -309,7 +311,7 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withAlpha((0.1 * 255).toInt()),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),
@@ -327,7 +329,7 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
                     'Current Exercise',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.white.withOpacity(0.9),
+                      color: Colors.white.withAlpha((0.9 * 255).toInt()),
                     ),
                   ),
                   StreamBuilder<int>(
@@ -358,7 +360,7 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
+                      color: Colors.white.withAlpha((0.15 * 255).toInt()),
                       shape: BoxShape.circle,
                     ),
                     child: Stack(
@@ -366,7 +368,9 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
                       children: [
                         CircularProgressIndicator(
                           value: _session!.completionPercentage / 100,
-                          backgroundColor: Colors.white.withOpacity(0.1),
+                          backgroundColor: Colors.white.withAlpha(
+                            (0.1 * 255).toInt(),
+                          ),
                           valueColor: const AlwaysStoppedAnimation<Color>(
                             Colors.white,
                           ),
@@ -390,7 +394,7 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
           const SizedBox(height: 8),
           LinearProgressIndicator(
             value: _session!.completionPercentage / 100,
-            backgroundColor: Colors.white.withOpacity(0.2),
+            backgroundColor: Colors.white.withAlpha((0.2 * 255).toInt()),
             color: Colors.white,
             minHeight: 6,
           ),
@@ -399,7 +403,7 @@ class _WorkoutTrackingScreenState extends State<WorkoutTrackingScreen> {
             '${_session!.completedExercisesCount} of ${_session!.exercises.length} exercises completed',
             style: TextStyle(
               fontSize: 12,
-              color: Colors.white.withOpacity(0.9),
+              color: Colors.white.withAlpha((0.9 * 255).toInt()),
             ),
           ),
         ],

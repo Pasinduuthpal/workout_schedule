@@ -123,7 +123,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   gradient: LinearGradient(
                     colors:
                         isDarkMode
-                            ? [colorScheme.background, colorScheme.background]
+                            ? [colorScheme.surface, colorScheme.surface]
                             : [Colors.white, Colors.grey.shade50],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
@@ -266,7 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
-            color: colorScheme.onBackground,
+            color: colorScheme.onSurface,
           ),
         ),
         const SizedBox(height: 8),
@@ -617,6 +617,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         listen: false,
       );
       await settingsProvider.saveUserProfile(userProfile);
+      if (!mounted) return;
 
       // Handle generation of workout plan if it's the first profile setup
       if (!widget.isEditing) {
@@ -627,14 +628,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
         // Generate a workout plan for the new user
         await workoutProvider.generateWorkoutPlan(userProfile);
+        if (!mounted) return;
 
         // Mark onboarding as complete
         await settingsProvider.completeOnboarding();
+        if (!mounted) return;
       }
 
       // Close the loading dialog
-      if (!mounted) return;
       Navigator.pop(context);
+      if (!mounted) return;
 
       // Show success message
       ScaffoldMessenger.of(context).showSnackBar(
@@ -648,9 +651,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           behavior: SnackBarBehavior.floating,
         ),
       );
+      if (!mounted) return;
 
       // Navigate
-      if (!mounted) return;
       widget.isEditing ? context.pop() : context.go('/');
     } catch (e) {
       // Close the loading dialog
@@ -696,36 +699,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
       );
       await workoutProvider.generateWorkoutPlan(userProfile);
 
-      if (context.mounted) {
-        Navigator.pop(context); // Close loading dialog
+      if (!mounted) return;
+      Navigator.pop(context); // Close loading dialog
 
-        // Show success message
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Workout plan refreshed successfully!'),
-            backgroundColor: Colors.green,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
+      // Show success message
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Workout plan refreshed successfully!'),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
 
-        // Navigate back to home screen
-        if (context.mounted) {
-          context.go('/');
-        }
-      }
+      // Navigate back to home screen
+      context.go('/');
     } catch (e) {
-      if (context.mounted) {
-        Navigator.pop(context); // Close loading dialog
+      if (!mounted) return;
+      Navigator.pop(context); // Close loading dialog
 
-        // Show error message
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error refreshing workout plan: ${e.toString()}'),
-            backgroundColor: Colors.red,
-            behavior: SnackBarBehavior.floating,
-          ),
-        );
-      }
+      // Show error message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error refreshing workout plan: ${e.toString()}'),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
     }
   }
 }

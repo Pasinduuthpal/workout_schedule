@@ -7,7 +7,7 @@ import 'tabs/progress_tab.dart';
 import 'tabs/settings_tab.dart';
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({Key? key}) : super(key: key);
+  const MainScreen({super.key});
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -81,7 +81,7 @@ class _MainScreenState extends State<MainScreen>
         color: Theme.of(context).cardColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withAlpha((0.1 * 255).toInt()),
             blurRadius: 10,
             spreadRadius: 0,
             offset: const Offset(0, -3),

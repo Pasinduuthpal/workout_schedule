@@ -27,8 +27,6 @@ class AppTheme {
   static const Color _onPrimaryDark = Color(0xFFFFFFFF);
   static const Color _onSecondaryLight = Color(0xFF000000);
   static const Color _onSecondaryDark = Color(0xFF000000);
-  static const Color _onBackgroundLight = Color(0xFF000000);
-  static const Color _onBackgroundDark = Color(0xFFFFFFFF);
   static const Color _onSurfaceLight = Color(0xFF000000);
   static const Color _onSurfaceDark = Color(0xFFFFFFFF);
   static const Color _onErrorLight = Color(0xFFFFFFFF);
@@ -109,7 +107,9 @@ class AppTheme {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: _primaryLight.withOpacity(0.2)),
+          borderSide: BorderSide(
+            color: _primaryLight.withAlpha((0.2 * 255).toInt()),
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -172,8 +172,6 @@ class AppTheme {
         onSecondary: _onSecondaryDark,
         error: _errorDark,
         onError: _onErrorDark,
-        background: _backgroundDark,
-        onBackground: _onBackgroundDark,
         surface: _surfaceDark,
         onSurface: _onSurfaceDark,
         brightness: Brightness.dark,
@@ -229,7 +227,9 @@ class AppTheme {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: _primaryDark.withOpacity(0.2)),
+          borderSide: BorderSide(
+            color: _primaryDark.withAlpha((0.2 * 255).toInt()),
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

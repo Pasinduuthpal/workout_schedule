@@ -4,7 +4,7 @@ import '../providers/workout_provider.dart';
 import '../models/workout_plan.dart';
 
 class WorkoutPlanScreen extends StatelessWidget {
-  const WorkoutPlanScreen({Key? key}) : super(key: key);
+  const WorkoutPlanScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -67,9 +67,9 @@ class WorkoutPlanScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 16, color: Colors.grey),
                 ),
                 const SizedBox(height: 24),
-                ...workoutPlan.plan.entries.map((entry) {
-                  return _buildDayCard(entry.key, entry.value);
-                }).toList(),
+                ...workoutPlan.plan.entries.map(
+                  (entry) => _buildDayCard(entry.key, entry.value),
+                ),
               ],
             ),
           );
@@ -119,7 +119,7 @@ class WorkoutPlanScreen extends StatelessWidget {
                   ],
                 ),
               );
-            }).toList(),
+            }),
           ],
         ),
       ),

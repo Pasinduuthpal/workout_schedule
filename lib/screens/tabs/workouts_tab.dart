@@ -10,7 +10,7 @@ import '../../models/workout_session.dart';
 // import '../../theme/app_theme.dart';
 
 class WorkoutsTab extends StatefulWidget {
-  const WorkoutsTab({Key? key}) : super(key: key);
+  const WorkoutsTab({super.key});
 
   @override
   State<WorkoutsTab> createState() => _WorkoutsTabState();
@@ -201,7 +201,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                 const SizedBox(height: 24),
                 ...workoutPlan.plan.entries.map((entry) {
                   return _buildDayCard(entry.key, entry.value);
-                }).toList(),
+                }),
               ],
             ),
           ),
@@ -233,7 +233,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
             borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.green.withOpacity(0.3),
+                color: Colors.green.withAlpha((0.3 * 255).toInt()),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -254,7 +254,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                         Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.2),
+                            color: Colors.white.withAlpha((0.2 * 255).toInt()),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(
@@ -299,7 +299,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w500,
-                                      color: Colors.white.withOpacity(0.9),
+                                      color: Colors.white.withAlpha(
+                                        (0.9 * 255).toInt(),
+                                      ),
                                     ),
                                   ),
                                   const SizedBox(width: 8),
@@ -309,7 +311,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                                       vertical: 2,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.2),
+                                      color: Colors.white.withAlpha(
+                                        (0.2 * 255).toInt(),
+                                      ),
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
@@ -317,7 +321,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w500,
-                                        color: Colors.white.withOpacity(0.9),
+                                        color: Colors.white.withAlpha(
+                                          (0.9 * 255).toInt(),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -353,7 +359,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                               'Completion:',
                               style: TextStyle(
                                 fontSize: 13,
-                                color: Colors.white.withOpacity(0.9),
+                                color: Colors.white.withAlpha(
+                                  (0.9 * 255).toInt(),
+                                ),
                               ),
                             ),
                             Text(
@@ -373,7 +381,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                             Container(
                               height: 10,
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
+                                color: Colors.white.withAlpha(
+                                  (0.2 * 255).toInt(),
+                                ),
                                 borderRadius: BorderRadius.circular(5),
                               ),
                             ),
@@ -395,7 +405,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                                 )
                                 .shimmer(
                                   duration: 2000.ms,
-                                  color: Colors.green.shade200.withOpacity(0.7),
+                                  color: Colors.green.shade200.withAlpha(
+                                    (0.7 * 255).toInt(),
+                                  ),
                                 ),
                           ],
                         ),
@@ -418,7 +430,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
         .animate(onPlay: (controller) => controller.repeat())
         .shimmer(
           duration: 3000.ms,
-          color: Colors.green.shade300.withOpacity(0.3),
+          color: Colors.green.shade300.withAlpha((0.3 * 255).toInt()),
         );
   }
 
@@ -460,13 +472,19 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                Theme.of(context).colorScheme.primary.withOpacity(0.05),
+                Theme.of(
+                  context,
+                ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
+                Theme.of(
+                  context,
+                ).colorScheme.primary.withAlpha((0.05 * 255).toInt()),
               ],
             ),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withAlpha((0.2 * 255).toInt()),
             ),
           ),
           child: Row(
@@ -575,7 +593,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.15),
+            color: color.withAlpha((0.15 * 255).toInt()),
             shape: BoxShape.circle,
           ),
           child: Icon(icon, color: color, size: 22),
@@ -635,8 +653,8 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
               borderRadius: BorderRadius.circular(16),
               gradient: LinearGradient(
                 colors: [
-                  gradientColors[0].withOpacity(0.05),
-                  gradientColors[1].withOpacity(0.05),
+                  gradientColors[0].withAlpha((0.05 * 255).toInt()),
+                  gradientColors[1].withAlpha((0.05 * 255).toInt()),
                 ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -665,7 +683,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withAlpha((0.2 * 255).toInt()),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Icon(
@@ -692,7 +710,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                                 'Last completed: ${_formatDate(latestSession.date)}',
                                 style: TextStyle(
                                   fontSize: 13,
-                                  color: Colors.white.withOpacity(0.9),
+                                  color: Colors.white.withAlpha(
+                                    (0.9 * 255).toInt(),
+                                  ),
                                 ),
                               ),
                           ],
@@ -704,7 +724,9 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                         label: const Text('Start'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
-                          foregroundColor: gradientColors[0].withOpacity(0.8),
+                          foregroundColor: gradientColors[0].withAlpha(
+                            (0.8 * 255).toInt(),
+                          ),
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -728,7 +750,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                         final index = entry.key;
                         final exercise = entry.value;
                         return _buildExerciseItem(exercise, index, dayNumber);
-                      }).toList(),
+                      }),
                     ],
                   ),
                 ),
@@ -767,9 +789,12 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
             height: 32,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: baseColor.withOpacity(0.15),
+              color: baseColor.withAlpha((0.15 * 255).toInt()),
               shape: BoxShape.circle,
-              border: Border.all(color: baseColor.withOpacity(0.3), width: 1.5),
+              border: Border.all(
+                color: baseColor.withAlpha((0.3 * 255).toInt()),
+                width: 1.5,
+              ),
             ),
             child: Text(
               '${index + 1}',
@@ -801,10 +826,10 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
                       horizontal: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: baseColor.withOpacity(0.07),
+                      color: baseColor.withAlpha((0.07 * 255).toInt()),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: baseColor.withOpacity(0.15),
+                        color: baseColor.withAlpha((0.15 * 255).toInt()),
                         width: 1,
                       ),
                     ),
@@ -847,7 +872,7 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
       default:
         return [
           Theme.of(context).colorScheme.primary,
-          Theme.of(context).colorScheme.primary.withOpacity(0.7),
+          Theme.of(context).colorScheme.primary.withAlpha((0.7 * 255).toInt()),
         ];
     }
   }
@@ -872,15 +897,13 @@ class _WorkoutsTabState extends State<WorkoutsTab> {
         exercises,
       );
 
-      if (mounted) {
-        context.go('/workout/${session.id}');
-      }
+      if (!mounted) return;
+      context.go('/workout/${session.id}');
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Error starting workout: $e')));
-      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error starting workout: $e')));
     }
   }
 

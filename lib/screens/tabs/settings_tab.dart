@@ -4,14 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import '../../providers/settings_provider.dart';
 import '../../providers/weight_provider.dart';
-import '../../services/remote_config_service.dart';
 import '../../theme/app_theme.dart';
 
 // App display name
 const String appDisplayName = 'FitFlow -- Workout Planner';
 
 class SettingsTab extends StatefulWidget {
-  const SettingsTab({Key? key}) : super(key: key);
+  const SettingsTab({super.key});
 
   @override
   State<SettingsTab> createState() => _SettingsTabState();
@@ -56,10 +55,6 @@ class _SettingsTabState extends State<SettingsTab>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final gradientColors =
-        isDark ? AppTheme.gradientDark : AppTheme.gradientLight;
-
     return Consumer<SettingsProvider>(
       builder: (context, settingsProvider, child) {
         return SafeArea(
@@ -70,7 +65,9 @@ class _SettingsTabState extends State<SettingsTab>
                 end: Alignment.bottomCenter,
                 colors: [
                   Theme.of(context).scaffoldBackgroundColor,
-                  Theme.of(context).scaffoldBackgroundColor.withOpacity(0.8),
+                  Theme.of(
+                    context,
+                  ).scaffoldBackgroundColor.withAlpha((0.8 * 255).toInt()),
                 ],
               ),
             ),
@@ -116,7 +113,7 @@ class _SettingsTabState extends State<SettingsTab>
                     style: TextStyle(
                       color: Theme.of(
                         context,
-                      ).colorScheme.primary.withOpacity(0.7),
+                      ).colorScheme.primary.withAlpha((0.7 * 255).toInt()),
                       fontSize: 12,
                     ),
                   ),
@@ -175,11 +172,15 @@ class _SettingsTabState extends State<SettingsTab>
 
     return Card(
       elevation: 4,
-      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+      shadowColor: Theme.of(
+        context,
+      ).colorScheme.primary.withAlpha((0.3 * 255).toInt()),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+          color: Theme.of(
+            context,
+          ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
           width: 1,
         ),
       ),
@@ -201,7 +202,7 @@ class _SettingsTabState extends State<SettingsTab>
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: gradientColors[0].withOpacity(0.3),
+                        color: gradientColors[0].withAlpha((0.3 * 255).toInt()),
                         blurRadius: 8,
                         offset: const Offset(0, 3),
                       ),
@@ -235,9 +236,8 @@ class _SettingsTabState extends State<SettingsTab>
                         'Age: ${profile.age} • Gender: ${profile.gender}',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Theme.of(
-                            context,
-                          ).colorScheme.onSurface.withOpacity(0.7),
+                          color: Theme.of(context).colorScheme.onSurface
+                              .withAlpha((0.7 * 255).toInt()),
                         ),
                       ),
                     ],
@@ -322,7 +322,7 @@ class _SettingsTabState extends State<SettingsTab>
                   fontSize: 12,
                   color: Theme.of(
                     context,
-                  ).colorScheme.onSurface.withOpacity(0.6),
+                  ).colorScheme.onSurface.withAlpha((0.6 * 255).toInt()),
                 ),
               ),
               Text(
@@ -344,11 +344,15 @@ class _SettingsTabState extends State<SettingsTab>
   Widget _buildSettingsSection(SettingsProvider settingsProvider) {
     return Card(
       elevation: 4,
-      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+      shadowColor: Theme.of(
+        context,
+      ).colorScheme.primary.withAlpha((0.3 * 255).toInt()),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+          color: Theme.of(
+            context,
+          ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
           width: 1,
         ),
       ),
@@ -394,11 +398,15 @@ class _SettingsTabState extends State<SettingsTab>
   Widget _buildDataSection(SettingsProvider settingsProvider) {
     return Card(
       elevation: 4,
-      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+      shadowColor: Theme.of(
+        context,
+      ).colorScheme.primary.withAlpha((0.3 * 255).toInt()),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+          color: Theme.of(
+            context,
+          ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
           width: 1,
         ),
       ),
@@ -432,7 +440,7 @@ class _SettingsTabState extends State<SettingsTab>
             leading: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.red.withOpacity(0.1),
+                color: Colors.red.withAlpha((0.1 * 255).toInt()),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(Icons.delete_outline, color: Colors.red),
@@ -447,7 +455,7 @@ class _SettingsTabState extends State<SettingsTab>
             leading: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Colors.orange.withOpacity(0.1),
+                color: Colors.orange.withAlpha((0.1 * 255).toInt()),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Icon(Icons.restore, color: Colors.orange),
@@ -463,11 +471,15 @@ class _SettingsTabState extends State<SettingsTab>
   Widget _buildAboutSection() {
     return Card(
       elevation: 4,
-      shadowColor: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+      shadowColor: Theme.of(
+        context,
+      ).colorScheme.primary.withAlpha((0.3 * 255).toInt()),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
         side: BorderSide(
-          color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+          color: Theme.of(
+            context,
+          ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
           width: 1,
         ),
       ),
@@ -501,7 +513,9 @@ class _SettingsTabState extends State<SettingsTab>
             leading: Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                color: Theme.of(
+                  context,
+                ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(
@@ -592,104 +606,5 @@ class _SettingsTabState extends State<SettingsTab>
             ],
           ),
     );
-  }
-
-  Future<void> _refreshRemoteConfig() async {
-    debugPrint('🔄 Refreshing remote config from settings tab...');
-    setState(() {
-      // _isRefreshingConfig = true; // Removed as per edit hint
-    });
-
-    try {
-      final remoteConfigService = Provider.of<RemoteConfigService>(
-        context,
-        listen: false,
-      );
-
-      final updated = await remoteConfigService.fetchAndActivate();
-      debugPrint('✅ Remote config refresh completed. Updated: $updated');
-
-      // Show snackbar with result
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            updated
-                ? 'Remote configuration updated'
-                : 'Remote configuration is up to date',
-          ),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } catch (e) {
-      debugPrint('❌ Error refreshing remote config: $e');
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error refreshing configuration: $e'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } finally {
-      if (mounted) {
-        // setState(() { // Removed as per edit hint
-        //   _isRefreshingConfig = false;
-        // });
-      }
-    }
-  }
-
-  Future<void> _checkForUpdates() async {
-    debugPrint('🔄 Checking for updates from settings tab...');
-    setState(() {
-      // _isRefreshingConfig = true; // Removed as per edit hint
-    });
-
-    try {
-      final remoteConfigService = Provider.of<RemoteConfigService>(
-        context,
-        listen: false,
-      );
-
-      final updated = await remoteConfigService.fetchAndActivate();
-      debugPrint('✅ Update check completed. Config updated: $updated');
-
-      if (!mounted) return;
-
-      final hasUrl = remoteConfigService.hasValidUrl;
-      final configUrl = remoteConfigService.url;
-      debugPrint('🔗 URL after update check: "$configUrl", Valid: $hasUrl');
-
-      if (hasUrl) {
-        debugPrint('🌐 Navigating to WebView with URL: $configUrl');
-        context.push('/webview', extra: {'url': configUrl});
-      } else {
-        debugPrint('⚠️ No valid URL found after update check');
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('No web content available'),
-            duration: Duration(seconds: 2),
-          ),
-        );
-      }
-    } catch (e) {
-      debugPrint('❌ Error checking for updates: $e');
-      if (!mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error checking for updates: $e'),
-          duration: const Duration(seconds: 2),
-        ),
-      );
-    } finally {
-      if (mounted) {
-        // setState(() { // Removed as per edit hint
-        //   _isRefreshingConfig = false;
-        // });
-      }
-    }
   }
 }

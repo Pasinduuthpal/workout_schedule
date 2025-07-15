@@ -8,7 +8,7 @@ import '../../models/weight_entry.dart';
 // import '../../theme/app_theme.dart';
 
 class ProgressTab extends StatelessWidget {
-  const ProgressTab({Key? key}) : super(key: key);
+  const ProgressTab({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class ProgressTab extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.onBackground,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     )
                     .animate()
@@ -136,7 +136,7 @@ class ProgressTab extends StatelessWidget {
               elevation: 4,
               shadowColor: Theme.of(
                 context,
-              ).colorScheme.primary.withOpacity(0.2),
+              ).colorScheme.primary.withAlpha((0.2 * 255).toInt()),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -146,8 +146,12 @@ class ProgressTab extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   gradient: LinearGradient(
                     colors: [
-                      Theme.of(context).colorScheme.primary.withOpacity(0.05),
-                      Theme.of(context).colorScheme.primary.withOpacity(0.15),
+                      Theme.of(
+                        context,
+                      ).colorScheme.primary.withAlpha((0.05 * 255).toInt()),
+                      Theme.of(
+                        context,
+                      ).colorScheme.primary.withAlpha((0.15 * 255).toInt()),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -225,7 +229,7 @@ class ProgressTab extends StatelessWidget {
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: (color ?? Theme.of(context).colorScheme.primary)
-                    .withOpacity(0.1),
+                    .withAlpha((0.1 * 255).toInt()),
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -243,7 +247,7 @@ class ProgressTab extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.onBackground,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ).animate().fadeIn(
               duration: 400.ms,
@@ -289,7 +293,7 @@ class ProgressTab extends StatelessWidget {
               elevation: 4,
               shadowColor: Theme.of(
                 context,
-              ).colorScheme.primary.withOpacity(0.2),
+              ).colorScheme.primary.withAlpha((0.2 * 255).toInt()),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -438,19 +442,20 @@ class ProgressTab extends StatelessWidget {
                                       ),
                                       belowBarData: BarAreaData(
                                         show: true,
-                                        color: Theme.of(
-                                          context,
-                                        ).colorScheme.primary.withOpacity(0.2),
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary
+                                            .withAlpha((0.2 * 255).toInt()),
                                         gradient: LinearGradient(
                                           colors: [
                                             Theme.of(context)
                                                 .colorScheme
                                                 .primary
-                                                .withOpacity(0.4),
+                                                .withAlpha((0.4 * 255).toInt()),
                                             Theme.of(context)
                                                 .colorScheme
                                                 .primary
-                                                .withOpacity(0.1),
+                                                .withAlpha((0.1 * 255).toInt()),
                                           ],
                                           begin: Alignment.topCenter,
                                           end: Alignment.bottomCenter,
@@ -486,7 +491,7 @@ class ProgressTab extends StatelessWidget {
               elevation: 3,
               shadowColor: Theme.of(
                 context,
-              ).colorScheme.primary.withOpacity(0.2),
+              ).colorScheme.primary.withAlpha((0.2 * 255).toInt()),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -522,7 +527,7 @@ class ProgressTab extends StatelessWidget {
                     leading: CircleAvatar(
                       backgroundColor: Theme.of(
                         context,
-                      ).colorScheme.primary.withOpacity(0.1),
+                      ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
                       radius: 22,
                       child: Text(
                         '${index + 1}',
@@ -575,8 +580,12 @@ class ProgressTab extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color:
                                     changeText.startsWith('+')
-                                        ? Colors.red.withOpacity(0.1)
-                                        : Colors.green.withOpacity(0.1),
+                                        ? Colors.red.withAlpha(
+                                          (0.1 * 255).toInt(),
+                                        )
+                                        : Colors.green.withAlpha(
+                                          (0.1 * 255).toInt(),
+                                        ),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(

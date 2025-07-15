@@ -19,9 +19,6 @@ class AppRouter {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
-  static final GlobalKey<NavigatorState> _rootNavigatorKey =
-      GlobalKey<NavigatorState>(debugLabel: 'root');
-
   // Get the router with routes
   static GoRouter getRouter(BuildContext context) {
     final settingsProvider = Provider.of<SettingsProvider>(

@@ -8,29 +8,34 @@ class AppWillPopScope extends StatelessWidget {
   final String? defaultRoute;
 
   const AppWillPopScope({
-    Key? key,
+    super.key,
     required this.child,
     this.defaultRoute = '/',
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
         // Check if there's something to pop in the current navigator
         if (Navigator.canPop(context)) {
-          return true; // Let the framework handle the back button
+          // Let the framework handle the back button
+          return;
         } else {
           // If we can't pop any more and we have a default route,
           // navigate to that route
           if (defaultRoute != null) {
             context.go(defaultRoute!);
-            return false; // We handled the back button
+            // We handled the back button
+            return;
+          } else {
+            // Let the system handle it (may close the app)
+            return;
           }
-          return true; // Let the system handle it (may close the app)
         }
       },
-      child: child,
+      child: Directionality(textDirection: TextDirection.ltr, child: child),
     );
   }
 }

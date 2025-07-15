@@ -196,7 +196,7 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen>
                     ],
                   ),
                 );
-              }).toList(),
+              }),
               if (session.notes != null && session.notes!.isNotEmpty) ...[
                 const Divider(height: 24),
                 const Text(
@@ -288,17 +288,17 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen>
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     _buildStatColumn(
-                      '$completedCount',
+                      completedCount.toString(),
                       'Workouts',
                       Icons.fitness_center,
                     ),
                     _buildStatColumn(
-                      '${avgDurationMinutes.toStringAsFixed(1)}',
+                      avgDurationMinutes.toStringAsFixed(1),
                       'Avg Minutes',
                       Icons.timer,
                     ),
                     _buildStatColumn(
-                      '$streak',
+                      streak.toString(),
                       'Day Streak',
                       Icons.local_fire_department,
                       color: Colors.orange,
@@ -330,8 +330,8 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen>
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: (color ?? Theme.of(context).colorScheme.primary).withOpacity(
-              0.1,
+            color: (color ?? Theme.of(context).colorScheme.primary).withAlpha(
+              (0.1 * 255).toInt(),
             ),
             shape: BoxShape.circle,
           ),
@@ -457,9 +457,9 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen>
               ],
             ),
             const SizedBox(height: 20),
-            ...sortedEntries
-                .map((entry) => _buildDayCompletionItem(entry.key, entry.value))
-                .toList(),
+            ...sortedEntries.map(
+              (entry) => _buildDayCompletionItem(entry.key, entry.value),
+            ),
           ],
         ),
       ),
@@ -476,7 +476,9 @@ class _WorkoutHistoryScreenState extends State<WorkoutHistoryScreen>
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              color: Theme.of(
+                context,
+              ).colorScheme.primary.withAlpha((0.1 * 255).toInt()),
               shape: BoxShape.circle,
             ),
             child: Center(

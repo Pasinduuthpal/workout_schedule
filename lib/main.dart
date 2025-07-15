@@ -159,7 +159,7 @@ void main() async {
 class WebViewOverlay extends StatefulWidget {
   final Widget child;
 
-  const WebViewOverlay({Key? key, required this.child}) : super(key: key);
+  const WebViewOverlay({super.key, required this.child});
 
   @override
   WebViewOverlayState createState() => WebViewOverlayState();
