@@ -1,12 +1,13 @@
 package com.dlgn.workout_schedule
 
+import android.app.Activity
 import android.app.Application
+import android.os.Bundle
 import android.util.Log
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustAttribution
 import com.adjust.sdk.AdjustConfig
 import com.adjust.sdk.LogLevel
-import com.adjust.sdk.AdjustLifecycleCallbacks
 
 class MyApp : Application() {
     override fun onCreate() {
@@ -39,7 +40,21 @@ class MyApp : Application() {
         }
 
         Adjust.onCreate(config)
-        registerActivityLifecycleCallbacks(AdjustLifecycleCallbacks())
+        registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
+            override fun onActivityResumed(activity: Activity) {
+                Adjust.onResume()
+            }
+
+            override fun onActivityPaused(activity: Activity) {
+                Adjust.onPause()
+            }
+
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
+            override fun onActivityStarted(activity: Activity) {}
+            override fun onActivityStopped(activity: Activity) {}
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
+            override fun onActivityDestroyed(activity: Activity) {}
+        })
     }
 }
 
