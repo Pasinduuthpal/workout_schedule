@@ -6,6 +6,7 @@ import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustAttribution
 import com.adjust.sdk.AdjustConfig
 import com.adjust.sdk.LogLevel
+import com.adjust.sdk.AdjustLifecycleCallbacks
 
 class MyApp : Application() {
     override fun onCreate() {
