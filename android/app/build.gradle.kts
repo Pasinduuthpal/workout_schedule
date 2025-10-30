@@ -15,6 +15,13 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
+// Load local properties to source secrets like Adjust app token without committing them
+val localPropertiesFile = rootProject.file("local.properties")
+val localProperties = Properties()
+if (localPropertiesFile.exists()) {
+    localProperties.load(FileInputStream(localPropertiesFile))
+}
+
 android {
     namespace = "com.dlgn.workout_schedule"
     compileSdk = flutter.compileSdkVersion
@@ -38,6 +45,10 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // Expose Adjust app token to code via BuildConfig (read from local.properties: adjustAppToken)
+        val adjustToken = (localProperties["adjustAppToken"] as String?) ?: ""
+        buildConfigField("String", "ADJUST_APP_TOKEN", "\"$adjustToken\"")
     }
 
     signingConfigs {
@@ -69,7 +80,10 @@ android {
 }
 
 dependencies {
-    // (Removed manual Play Core dependencies)
+    // Adjust SDK and required dependencies
+    implementation("com.adjust.sdk:adjust-android:4.38.5")
+    implementation("com.android.installreferrer:installreferrer:2.2")
+    implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
 }
 
 configurations.all {

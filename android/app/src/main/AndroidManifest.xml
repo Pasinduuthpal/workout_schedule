@@ -5,7 +5,7 @@
     
     <application
         android:label="FitFlow -- Workout Planner"
-        android:name="${applicationName}"
+        android:name=".MyApp"
         android:icon="@mipmap/launcher_icon">
         <activity
             android:name=".MainActivity"

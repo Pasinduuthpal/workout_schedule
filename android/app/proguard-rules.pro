@@ -10,6 +10,9 @@
 -keep class com.google.firebase.** { *; }
 -keep class com.google.android.gms.** { *; }
 
+# Adjust SDK
+-keep class com.adjust.sdk.** { *; }
+
 # Hive database
 -keep class com.dlgn.workout_schedule.models.** { *; }
 
