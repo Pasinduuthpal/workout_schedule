@@ -5,6 +5,7 @@ import android.util.Log
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustAttribution
 import com.adjust.sdk.AdjustConfig
+import com.adjust.sdk.LogLevel
 
 class MyApp : Application() {
     override fun onCreate() {
@@ -13,6 +14,11 @@ class MyApp : Application() {
         val appToken = BuildConfig.ADJUST_APP_TOKEN
         val environment = AdjustConfig.ENVIRONMENT_PRODUCTION
         val config = AdjustConfig(this, appToken, environment)
+
+        // Enable verbose logs on debug builds to verify integration easily
+        if (BuildConfig.DEBUG) {
+            config.setLogLevel(LogLevel.VERBOSE)
+        }
 
         // Attribution listener logs to Logcat
         config.setOnAttributionChangedListener { attribution: AdjustAttribution? ->
