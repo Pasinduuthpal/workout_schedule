@@ -88,18 +88,11 @@ dependencies {
     implementation("com.adjust.sdk:adjust-android:4.38.5")
     implementation("com.android.installreferrer:installreferrer:2.2")
     implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
-    
-    // Play Core for Flutter deferred components (optional but required by R8)
-    implementation("com.google.android.play:core:1.10.3")
 }
 
 configurations.all {
     resolutionStrategy {
-        force("com.google.android.play:core:1.10.3")
-        force("com.google.android.play:app-update:2.1.0")
-        force("com.google.android.play:feature-delivery:2.1.0")
-        force("com.google.android.play:review:2.0.1")
-        force("com.google.android.play:core-common:2.0.3")
+        // Removed Play Core force resolution - not needed and incompatible with SDK 34
     }
 }
 

@@ -13,9 +13,10 @@
 # Adjust SDK
 -keep class com.adjust.sdk.** { *; }
 
-# Play Core classes (referenced by Flutter but optional for deferred components)
+# Play Core classes (referenced by Flutter deferred components but not used in this app)
+# Using -dontwarn to tell R8 it's OK if these classes are missing (deferred components not used)
 -dontwarn com.google.android.play.core.**
--keep class com.google.android.play.core.** { *; }
+# Don't keep these classes since we don't use deferred components
 
 # Hive database
 -keep class com.dlgn.workout_schedule.models.** { *; }
