@@ -88,6 +88,9 @@ dependencies {
     implementation("com.adjust.sdk:adjust-android:4.38.5")
     implementation("com.android.installreferrer:installreferrer:2.2")
     implementation("com.google.android.gms:play-services-ads-identifier:18.0.1")
+    
+    // Play Core for Flutter deferred components (optional but required by R8)
+    implementation("com.google.android.play:core:1.10.3")
 }
 
 configurations.all {

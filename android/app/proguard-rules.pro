@@ -13,6 +13,10 @@
 # Adjust SDK
 -keep class com.adjust.sdk.** { *; }
 
+# Play Core classes (referenced by Flutter but optional for deferred components)
+-dontwarn com.google.android.play.core.**
+-keep class com.google.android.play.core.** { *; }
+
 # Hive database
 -keep class com.dlgn.workout_schedule.models.** { *; }
 
