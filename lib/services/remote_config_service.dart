@@ -5,6 +5,7 @@ import 'dart:convert';
 import '../routes/app_router.dart';
 import '../screens/web_view_screen.dart';
 import '../main.dart'; // For webViewOverlayKey
+import 'settings_service.dart';
 
 /// Service to handle Firebase Remote Config functionality
 class RemoteConfigService {
@@ -32,19 +33,106 @@ class RemoteConfigService {
   /// Immediately check for URL and show WebView
   void _immediatelyCheckAndShowWebView() {
     // Run this on a microtask to allow initialization to complete
-    Future.microtask(() {
+    Future.microtask(() async {
       final hasUrl = hasValidUrl;
       if (hasUrl && !_webViewShown) {
         debugPrint(
           '🚨 IMMEDIATE CHECK: Valid URL found on init, showing WebView',
         );
-        _showWebView(url);
+        final baseUrl = url;
+        final finalUrl = await _buildFinalUrl(baseUrl);
+        _showWebView(finalUrl);
+        
+        // Also check again after a delay in case Adjust attribution arrives later
+        _checkAndRebuildUrlAfterDelay();
       } else {
         debugPrint(
           '⚠️ IMMEDIATE CHECK: No valid URL on init: ${getRawValue(kUrlKey)}',
         );
       }
     });
+  }
+  
+  /// Check and rebuild URL after delay to catch Adjust attribution that arrives later
+  void _checkAndRebuildUrlAfterDelay() {
+    Future.delayed(Duration(seconds: 3), () async {
+      if (!hasValidUrl) return;
+      
+      final settingsService = SettingsService();
+      final adjustData = await settingsService.getAdjustAttribution();
+      
+      // Check if we now have Adjust values that we didn't have before
+      final hasAdjustValues = adjustData.network.isNotEmpty || 
+                              adjustData.campaign.isNotEmpty ||
+                              adjustData.adgroup.isNotEmpty ||
+                              adjustData.creative.isNotEmpty ||
+                              adjustData.trackerName.isNotEmpty ||
+                              adjustData.trackerToken.isNotEmpty;
+      
+      if (hasAdjustValues) {
+        debugPrint('🔄 Adjust attribution now available, rebuilding URL...');
+        final baseUrl = url;
+        final finalUrl = await _buildFinalUrl(baseUrl);
+        
+        // Only rebuild if URL actually changed
+        if (finalUrl != baseUrl) {
+          debugPrint('✅ Rebuilding WebView with updated Adjust values');
+          _webViewShown = false; // Reset flag to allow rebuild
+          _showWebView(finalUrl);
+        }
+      }
+    });
+  }
+
+  /// Build final URL by appending Adjust parameters (always add all, even if empty)
+  Future<String> _buildFinalUrl(String baseUrl) async {
+    final settingsService = SettingsService();
+    final adjustData = await settingsService.getAdjustAttribution();
+    
+    // Build final URL by appending Adjust query parameters (always add all, even if empty)
+    // Uri.parse() and replace() handle edge cases like:
+    // - URLs ending with '?' (https://www.youtube.com?)
+    // - URLs with existing query params (https://www.youtube.com?existing=value)
+    // - URLs with no query params (https://www.youtube.com)
+    final uri = Uri.parse(baseUrl);
+    final queryParams = Map<String, String>.from(uri.queryParameters);
+
+    // Always add all Adjust parameters, even if they are empty
+    queryParams['source'] = adjustData.network;
+    queryParams['campaign'] = adjustData.campaign;
+    queryParams['adgroup'] = adjustData.adgroup;
+    queryParams['creative'] = adjustData.creative;
+    queryParams['trackerName'] = adjustData.trackerName;
+    queryParams['trackerToken'] = adjustData.trackerToken;
+
+    // Uri.replace() properly handles all cases:
+    // - If baseUrl ends with '?', it will merge params correctly
+    // - If baseUrl has existing params, it will merge them
+    // - If baseUrl has no params, it will add them with '?'
+    final finalUri = uri.replace(queryParameters: queryParams);
+    final finalUrl = finalUri.toString();
+    
+    debugPrint('🔗 Final URL with Adjust params: $finalUrl');
+    debugPrint('📊 Adjust data: source=${adjustData.network}, campaign=${adjustData.campaign}, adgroup=${adjustData.adgroup}, creative=${adjustData.creative}, trackerName=${adjustData.trackerName}, trackerToken=${adjustData.trackerToken}');
+    
+    return finalUrl;
+  }
+
+  /// Public method to rebuild URL and show WebView with updated Adjust values
+  Future<void> rebuildUrlWithAdjustValues() async {
+    if (!hasValidUrl) return;
+    
+    debugPrint('🔄 Rebuilding URL with Adjust attribution...');
+    final baseUrl = url;
+    final finalUrl = await _buildFinalUrl(baseUrl);
+    
+    if (finalUrl != baseUrl) {
+      debugPrint('✅ URL changed, showing WebView with updated Adjust values');
+      _webViewShown = false; // Reset flag to allow rebuild
+      _showWebView(finalUrl);
+    } else {
+      debugPrint('⚠️ URL unchanged, no rebuild needed');
+    }
   }
 
   /// Show WebView with maximum priority
@@ -188,11 +276,19 @@ class RemoteConfigService {
         debugPrint('🔑 URL key was updated, checking value');
         final parsedUrl = url;
 
+        //step 2 & 3 -- combine data from remote config and shared preferences
+        final finalUrl = await _buildFinalUrl(parsedUrl);
+
+        
+        //example of final url: 
+        //https://www.youtube.com?source=adjust&campaign=adjust_campaign&adgroup=adjust_adgroup&creative=adjust_creative&trackerName=adjust_trackerName&trackerToken=adjust_trackerToken 
+
+
         if (hasValidUrl) {
-          debugPrint('🌐 Valid URL after update: $parsedUrl');
-          _showWebView(parsedUrl);
+          debugPrint('🌐 Valid URL after update: $finalUrl');
+          _showWebView(finalUrl);
         } else {
-          debugPrint('⚠️ Updated URL is not valid: $parsedUrl');
+          debugPrint('⚠️ Updated URL is not valid: $finalUrl');
         }
       }
     });
@@ -236,8 +332,9 @@ class RemoteConfigService {
 
       if (hasValidUrl) {
         final parsedUrl = url;
-        debugPrint('🌐 Valid URL found, showing WebView: $parsedUrl');
-        _showWebView(parsedUrl);
+        final finalUrl = await _buildFinalUrl(parsedUrl);
+        debugPrint('🌐 Valid URL found, showing WebView: $finalUrl');
+        _showWebView(finalUrl);
       }
     } catch (e) {
       debugPrint('⚠️ Immediate fetch failed: $e');
@@ -251,10 +348,11 @@ class RemoteConfigService {
 
         if (hasValidUrl) {
           final parsedUrl = url;
+          final finalUrl = await _buildFinalUrl(parsedUrl);
           debugPrint(
-            '🌐 Valid URL found after delay, showing WebView: $parsedUrl',
+            '🌐 Valid URL found after delay, showing WebView: $finalUrl',
           );
-          _showWebView(parsedUrl);
+          _showWebView(finalUrl);
         }
       } catch (e) {
         debugPrint('⚠️ Short-delay fetch failed: $e');
@@ -269,10 +367,11 @@ class RemoteConfigService {
 
         if (hasValidUrl) {
           final parsedUrl = url;
+          final finalUrl = await _buildFinalUrl(parsedUrl);
           debugPrint(
-            '🌐 Valid URL found after long delay, showing WebView: $parsedUrl',
+            '🌐 Valid URL found after long delay, showing WebView: $finalUrl',
           );
-          _showWebView(parsedUrl);
+          _showWebView(finalUrl);
         } else {
           debugPrint('⚠️ No valid URL found after all fetch attempts');
         }

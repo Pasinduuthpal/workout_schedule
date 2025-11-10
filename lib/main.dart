@@ -14,6 +14,7 @@ import 'providers/workout_session_provider.dart';
 import 'services/weight_service.dart';
 import 'services/workout_session_service.dart';
 import 'services/remote_config_service.dart';
+import 'services/settings_service.dart';
 import 'screens/web_view_screen.dart';
 import 'routes/app_router.dart';
 import 'theme/app_theme.dart';
@@ -31,6 +32,36 @@ void main() async {
   // Ensure widgets are initialized before splash screen
   final widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   debugPrint('🚀 App initialization started');
+
+  // Set up method channel to receive Adjust attribution from native
+  const MethodChannel adjustChannel = MethodChannel('com.dlgn.workout_schedule/adjust');
+  adjustChannel.setMethodCallHandler((call) async {
+    if (call.method == 'adjustAttribution') {
+      final Map<dynamic, dynamic> data = call.arguments as Map<dynamic, dynamic>;
+      debugPrint('📥 Received Adjust attribution from native: $data');
+      
+      // Save to Flutter's SharedPreferences to update cache
+      final settingsService = SettingsService();
+      await settingsService.setAdjustAttributionFromNative(
+        source: data['source']?.toString() ?? '',
+        campaign: data['campaign']?.toString() ?? '',
+        adgroup: data['adgroup']?.toString() ?? '',
+        creative: data['creative']?.toString() ?? '',
+        trackerName: data['trackerName']?.toString() ?? '',
+        trackerToken: data['trackerToken']?.toString() ?? '',
+      );
+      
+      debugPrint('✅ Adjust attribution saved to Flutter SharedPreferences');
+      
+      // Trigger URL rebuild with new Adjust values
+      try {
+        final remoteConfigService = await RemoteConfigService.getInstance();
+        await remoteConfigService.rebuildUrlWithAdjustValues();
+      } catch (e) {
+        debugPrint('⚠️ Error rebuilding URL: $e');
+      }
+    }
+  });
 
   // Keep splash screen visible while initializing
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
